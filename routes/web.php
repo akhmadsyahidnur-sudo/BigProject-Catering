@@ -1,5 +1,5 @@
 <?php
-
+use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PelangganController;
 use App\Models\Acara;
 use App\Models\Menu;
@@ -7,14 +7,7 @@ use App\Models\Pelanggan;
 use App\Models\Pesanan;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('dashboard', [
-        'totalMenu' => Menu::count(),
-        'totalPelanggan' => Pelanggan::count(),
-        'totalAcara' => Acara::count(),
-        'totalPesanan' => Pesanan::count(),
-    ]);
-});
+Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
 
 Route::get('/pelanggan', [PelangganController::class, 'index'])->name('pelanggan.index');
 Route::get('/pelanggan/create', [PelangganController::class, 'create'])->name('pelanggan.create');
