@@ -1,6 +1,8 @@
 <?php
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PelangganController;
+use App\Http\Controllers\PesananController;
+
 use App\Models\Acara;
 use App\Models\Menu;
 use App\Models\Pelanggan;
@@ -15,3 +17,5 @@ Route::post('/pelanggan', [PelangganController::class, 'store'])->name('pelangga
 Route::get('/pelanggan/{pelanggan}/edit', [PelangganController::class, 'edit'])->name('pelanggan.edit');
 Route::put('/pelanggan/{pelanggan}', [PelangganController::class, 'update'])->name('pelanggan.update');
 Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
+
+Route::resource('pesanan', PesananController::class)->except(['show']);
