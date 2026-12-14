@@ -104,6 +104,12 @@
                 </div>
             @endif
 
+            @if (session('error'))
+                <div class="mb-5 px-4 py-3 rounded-xl bg-red-100 border border-red-300 text-red-800 text-sm font-medium">
+                     {{ session('error') }}
+                </div>
+             @endif
+             
             @yield('content')
         </main>
     </div>
