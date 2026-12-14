@@ -5,11 +5,13 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\MenuController;
+use App\Http\Controllers\PembayaranController;
 
 use App\Models\Acara;
 use App\Models\Menu;
 use App\Models\Pelanggan;
 use App\Models\Pesanan;
+use App\Models\Pembayaran;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [DashboardController::class, 'index'])->name('dashboard');
