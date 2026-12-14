@@ -2,6 +2,7 @@
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PesananController;
+use App\Http\Controllers\PembayaranController;
 
 use App\Models\Acara;
 use App\Models\Menu;
@@ -19,3 +20,5 @@ Route::put('/pelanggan/{pelanggan}', [PelangganController::class, 'update'])->na
 Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])->name('pelanggan.destroy');
 
 Route::resource('pesanan', PesananController::class)->except(['show']);
+
+Route::resource('pembayaran', PembayaranController::class)->except(['show']);
