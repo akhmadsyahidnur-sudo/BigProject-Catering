@@ -64,11 +64,16 @@ class PelangganController extends Controller
                          ->with('success', 'Data pelanggan berhasil diperbarui.');
     }
 
-    public function destroy(Pelanggan $pelanggan)
-    {
-        $pelanggan->delete();
-
+   public function destroy(Pelanggan $pelanggan)
+{
+    if ($pelanggan->acaras()->exists()) {
         return redirect()->route('pelanggan.index')
-                         ->with('success', 'Data pelanggan berhasil dihapus.');
+                         ->with('error', 'Pelanggan tidak dapat dihapus karena masih memiliki data acara.');
     }
+
+    $pelanggan->delete();
+
+    return redirect()->route('pelanggan.index')
+                     ->with('success', 'Data pelanggan berhasil dihapus.');
+}
 }
