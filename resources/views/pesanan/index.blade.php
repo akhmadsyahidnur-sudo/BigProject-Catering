@@ -6,44 +6,49 @@
 
 <div class="bg-white rounded-xl shadow-sm p-6">
 
-    <!-- Judul dan Tombol Tambah -->
-    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+    <!-- Judul dan Keterangan Halaman -->
+    <div class="mb-5">
+        <h1 class="text-2xl font-bold text-slate-800">
+            Data Pesanan
+        </h1>
 
-        <div>
-            <h1 class="text-2xl font-bold text-slate-800">
-                Data Pesanan
-            </h1>
+        <p class="text-sm text-slate-500 mt-1">
+            Kelola daftar pesanan acara catering CateringZ.
+        </p>
+    </div>
 
-            <p class="text-sm text-slate-500 mt-1">
-                Kelola daftar pesanan acara catering CateringZ.
-            </p>
-        </div>
+    <!-- Baris Ringkasan Status Horizontal Rata Kiri-Kanan Sejajar Tombol Tambah -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 w-full mb-6">
 
-        <div class="bg-white rounded-2xl px-8 py-5 transition flex items-center justify-between gap-5 overflow-x-auto">
-            <div class="bg-slate-100 rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
-                <p class="text-xs text-slate-500">Total Pesanan</p>
+        <div class="flex-1 min-w-0" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.875rem;">
+            <div class="bg-slate-100 border border-slate-200/70 rounded-2xl px-4 py-3.5 shadow-2xs text-center">
+                <p class="text-xs font-medium text-slate-500">Total Pesanan</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalPesanan }}</p>
             </div>
-            <div class="bg-white rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
-                <p class="text-xs text-slate-500">Diproses</p>
+
+            <div class="bg-white border border-slate-200/70 rounded-2xl px-4 py-3.5 shadow-2xs text-center">
+                <p class="text-xs font-medium text-slate-500">Diproses</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalDiproses }}</p>
             </div>
-            <div class="bg-white rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
-                <p class="text-xs text-slate-500">Dikonfirmasi</p>
+
+            <div class="bg-white border border-slate-200/70 rounded-2xl px-4 py-3.5 shadow-2xs text-center">
+                <p class="text-xs font-medium text-slate-500">Dikonfirmasi</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalDikonfirmasi }}</p>
             </div>
-            <div class="bg-white rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
-                <p class="text-xs text-slate-500">Selesai</p>
+
+            <div class="bg-white border border-slate-200/70 rounded-2xl px-4 py-3.5 shadow-2xs text-center">
+                <p class="text-xs font-medium text-slate-500">Selesai</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalSelesai }}</p>
             </div>
-            <div class="bg-white rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
-                <p class="text-xs text-slate-500">Dibatalkan</p>
+
+            <div class="bg-white border border-slate-200/70 rounded-2xl px-4 py-3.5 shadow-2xs text-center">
+                <p class="text-xs font-medium text-slate-500">Dibatalkan</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalDibatalkan }}</p>
             </div>
         </div>
 
         <a href="{{ route('pesanan.create') }}"
-            class="bg-[#243647] hover:bg-slate-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition text-center">
+            class="bg-[#243647] hover:bg-slate-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition text-center shrink-0 self-start lg:self-center">
             + Tambah Pesanan
         </a>
 
@@ -111,7 +116,7 @@
                         <div class="text-xs text-slate-500">
                             {{ $pesanan->acara->pelanggan->nama_pelanggan ?? '-' }}
                             @if(!empty($pesanan->acara->tanggal_acara))
-                                • {{ \Carbon\Carbon::parse($pesanan->acara->tanggal_acara)->format('d/m/Y') }}
+                                - {{ \Carbon\Carbon::parse($pesanan->acara->tanggal_acara)->format('d/m/Y') }}
                             @endif
                         </div>
                     </td>
