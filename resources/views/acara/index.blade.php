@@ -28,6 +28,36 @@
 
     </div>
 
+    <!-- Form Pencarian Data Acara -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-5">
+
+        <form action="{{ route('acara.index') }}" method="GET"
+            class="flex flex-col sm:flex-row gap-3">
+
+            <div class="relative flex-1">
+                <input
+                    type="text"
+                    name="search"
+                    value="{{ $search ?? request('search') }}"
+                    placeholder="Cari nama acara, pelanggan, atau lokasi..."
+                    class="w-full px-4 py-3 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-slate-400 focus:border-transparent"
+                >
+            </div>
+
+            <button type="submit"
+                    class="px-6 py-3 bg-[#243647] text-white rounded-xl text-sm font-semibold hover:bg-slate-700 transition">
+                Cari
+            </button>
+
+            <a href="{{ route('acara.index') }}"
+            class="px-6 py-3 bg-slate-100 text-slate-600 rounded-xl text-sm font-semibold hover:bg-slate-200 transition text-center">
+                Reset
+            </a>
+
+        </form>
+
+    </div>
+
 
     <!-- Tabel Data Acara -->
     <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">

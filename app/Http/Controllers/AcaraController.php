@@ -9,12 +9,27 @@ use Illuminate\Http\Request;
 class AcaraController extends Controller
 {
     // Menampilkan daftar acara
-    public function index()
-    {
-        $acaras = Acara::with('pelanggan')->latest()->get();
+    
+public function index(Request $request)
+{
+    $search = $request->input('search');
 
-        return view('acara.index', compact('acaras'));
-    }
+    $acaras = Acara::with('pelanggan')
+        ->when($search, function ($query) use ($search) {
+            $query->where(function ($q) use ($search) {
+                $q->where('nama_acara', 'like', "%{$search}%")
+                    ->orWhere('lokasi', 'like', "%{$search}%")
+                    ->orWhereHas('pelanggan', function ($pelanggan) use ($search) {
+                        $pelanggan->where('nama_pelanggan', 'like', "%{$search}%");
+                    });
+            });
+        })
+        ->latest()
+        ->get();
+
+    return view('acara.index', compact('acaras', 'search'));
+}
+
 
     // Form tambah acara
     public function create()
