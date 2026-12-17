@@ -20,7 +20,7 @@
     <!-- Baris Ringkasan Status Horizontal Rata Kiri-Kanan Sejajar Tombol Tambah -->
     <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 w-full mb-6">
 
-        <div class="flex-1 min-w-0" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.875rem;">
+        <div class="w-full mb-6" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 0.875rem;">
             <div class="bg-slate-100 border border-slate-200/70 rounded-2xl px-4 py-3.5 shadow-2xs text-center">
                 <p class="text-xs font-medium text-slate-500">Total Pesanan</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalPesanan }}</p>
@@ -32,11 +32,6 @@
             </div>
 
             <div class="bg-white border border-slate-200/70 rounded-2xl px-4 py-3.5 shadow-2xs text-center">
-                <p class="text-xs font-medium text-slate-500">Dikonfirmasi</p>
-                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalDikonfirmasi }}</p>
-            </div>
-
-            <div class="bg-white border border-slate-200/70 rounded-2xl px-4 py-3.5 shadow-2xs text-center">
                 <p class="text-xs font-medium text-slate-500">Selesai</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalSelesai }}</p>
             </div>
@@ -45,12 +40,12 @@
                 <p class="text-xs font-medium text-slate-500">Dibatalkan</p>
                 <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalDibatalkan }}</p>
             </div>
-        </div>
 
-        <a href="{{ route('pesanan.create') }}"
-            class="bg-[#243647] hover:bg-slate-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition text-center shrink-0 self-start lg:self-center">
-            + Tambah Pesanan
-        </a>
+            <a href="{{ route('pesanan.create') }}"
+                class="bg-[#243647] hover:bg-slate-700 text-white px-4 py-3.5 rounded-2xl text-sm font-medium transition flex items-center justify-center text-center h-full">
+                + Tambah Pesanan
+            </a>
+        </div>
 
     </div>
 
@@ -138,7 +133,7 @@
                         @php
                             $badgeClass = match($pesanan->status) {
                                 'Selesai' => 'bg-emerald-100 text-emerald-700',
-                                'Dikonfirmasi' => 'bg-sky-100 text-sky-700',
+                                'Diproses' => 'bg-sky-100 text-sky-700',
                                 'Dibatalkan' => 'bg-rose-100 text-rose-700',
                                 default => 'bg-amber-100 text-amber-700',
                             };

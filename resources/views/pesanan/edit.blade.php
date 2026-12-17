@@ -71,7 +71,7 @@
                     <label class="block text-sm font-semibold text-slate-700 mb-1.5">Status Pesanan</label>
                     <select name="status" required
                             class="w-full border border-slate-200 rounded-xl px-4 py-2.5 text-sm bg-white focus:outline-none focus:border-blue-500">
-                        @foreach (['Diproses', 'Dikonfirmasi', 'Selesai', 'Dibatalkan'] as $st)
+                        @foreach (['Diproses', 'Selesai', 'Dibatalkan'] as $st)
                             <option value="{{ $st }}" {{ old('status', $pesanan->status) == $st ? 'selected' : '' }}>
                                 {{ $st }}
                             </option>

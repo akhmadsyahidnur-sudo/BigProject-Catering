@@ -34,7 +34,6 @@ class PesananController extends Controller
 
         $totalPesanan = Pesanan::count();
         $totalDiproses = Pesanan::where('status', 'Diproses')->count();
-        $totalDikonfirmasi = Pesanan::where('status', 'Dikonfirmasi')->count();
         $totalSelesai = Pesanan::where('status', 'Selesai')->count();
         $totalDibatalkan = Pesanan::where('status', 'Dibatalkan')->count();
 
@@ -42,7 +41,6 @@ class PesananController extends Controller
             'pesanans',
             'totalPesanan',
             'totalDiproses',
-            'totalDikonfirmasi',
             'totalSelesai',
             'totalDibatalkan'
         ));
@@ -63,7 +61,7 @@ class PesananController extends Controller
             'menu_id' => 'required|exists:menus,id',
             'kode_pesanan' => 'required|string|max:50|unique:pesanans,kode_pesanan',
             'jumlah_porsi' => 'required|integer|min:1',
-            'status' => 'required|string|in:Diproses,Dikonfirmasi,Selesai,Dibatalkan',
+            'status' => 'required|string|in:Diproses,Selesai,Dibatalkan',
         ]);
 
         $menu = Menu::findOrFail($validated['menu_id']);
@@ -90,7 +88,7 @@ class PesananController extends Controller
             'menu_id' => 'required|exists:menus,id',
             'kode_pesanan' => 'required|string|max:50|unique:pesanans,kode_pesanan,' . $pesanan->id,
             'jumlah_porsi' => 'required|integer|min:1',
-            'status' => 'required|string|in:Diproses,Dikonfirmasi,Selesai,Dibatalkan',
+            'status' => 'required|string|in:Diproses,Selesai,Dibatalkan',
         ]);
 
         $menu = Menu::findOrFail($validated['menu_id']);
