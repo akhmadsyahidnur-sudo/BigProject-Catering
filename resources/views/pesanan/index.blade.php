@@ -91,6 +91,7 @@
                     <th class="px-4 py-3">Porsi</th>
                     <th class="px-4 py-3">Total Harga</th>
                     <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-center">Status Pembayaran</th>
                     <th class="px-4 py-3 text-center">Aksi</th>
                 </tr>
             </thead>
@@ -147,6 +148,27 @@
                         </span>
                     </td>
 
+                    <td class="px-4 py-3">
+                        @php
+                            $pembayaran = $pesanan->pembayaran;
+                            $statusPembayaran = $pembayaran->status_pembayaran
+                                ?? $pembayaran->status
+                                ?? 'Belum Bayar';
+
+                            $bayarBadgeClass = match($statusPembayaran) {
+                                'Lunas', 'Dibayar', 'Selesai' => 'bg-emerald-100 text-emerald-700 hover:bg-emerald-200',
+                                'DP', 'Menunggu Konfirmasi', 'Pending' => 'bg-sky-100 text-sky-700 hover:bg-sky-200',
+                                'Dibatalkan', 'Gagal' => 'bg-rose-100 text-rose-700 hover:bg-rose-200',
+                                default => 'bg-amber-100 text-amber-700 hover:bg-amber-200',
+                            };
+                        @endphp
+                        <a href="{{ route('pembayaran.index', ['search' => $pesanan->kode_pesanan]) }}"
+                            title="Lihat pembayaran untuk kode {{ $pesanan->kode_pesanan }}"
+                            class="inline-block px-3 py-1 rounded-full text-xs font-semibold transition {{ $bayarBadgeClass }}">
+                            {{ $statusPembayaran }}
+                        </a>
+                    </td>
+                    
                     <td class="px-4 py-3">
                         <div class="flex justify-center gap-2">
 
