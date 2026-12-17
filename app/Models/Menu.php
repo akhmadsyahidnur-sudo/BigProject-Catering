@@ -6,7 +6,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class Menu extends Model
 {
-    protected $fillable = ['nama_menu', 'kategori', 'harga', 'deskripsi', 'gambar'];
+    protected $fillable = ['nama_menu', 'harga', 'deskripsi', 'gambar'];
 
     public function pesanans()
     {

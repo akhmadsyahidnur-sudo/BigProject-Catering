@@ -40,7 +40,6 @@ class MenuController extends Controller
     {
         $request->validate([
             'nama_menu' => 'required|string|max:100',
-            'kategori' => 'required|in:Makanan,Minuman,Paket Catering',
             'harga' => 'required|numeric|min:1',
             'deskripsi' => 'nullable|string',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
@@ -48,7 +47,6 @@ class MenuController extends Controller
 
         $data = $request->only([
             'nama_menu',
-            'kategori',
             'harga',
             'deskripsi',
         ]);
@@ -76,7 +74,6 @@ class MenuController extends Controller
     {
         $request->validate([
             'nama_menu' => 'required|string|max:100',
-            'kategori' => 'required|in:Makanan,Minuman,Paket Catering',
             'harga' => 'required|numeric|min:1',
             'deskripsi' => 'nullable|string',
             'gambar' => 'nullable|image|mimes:jpg,jpeg,png|max:2048',
@@ -84,7 +81,6 @@ class MenuController extends Controller
 
         $data = $request->only([
             'nama_menu',
-            'kategori',
             'harga',
             'deskripsi',
         ]);

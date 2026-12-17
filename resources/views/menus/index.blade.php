@@ -59,7 +59,6 @@
                     <th class="px-4 py-3">No</th>
                     <th class="px-4 py-3">Gambar</th>
                     <th class="px-4 py-3">Nama Menu</th>
-                    <th class="px-4 py-3">Kategori</th>
                     <th class="px-4 py-3">Harga</th>
                     <th class="px-4 py-3">Deskripsi</th>
                     <th class="px-4 py-3 text-center">Aksi</th>
@@ -90,10 +89,6 @@
 
                     <td class="px-4 py-3 font-medium">
                         {{ $menu->nama_menu }}
-                    </td>
-
-                    <td class="px-4 py-3">
-                        {{ $menu->kategori }}
                     </td>
 
                     <td class="px-4 py-3">
@@ -134,7 +129,7 @@
                 @empty
 
                 <tr>
-                    <td colspan="7"
+                    <td colspan="6"
                         class="text-center py-8 text-slate-500">
                         Belum ada data menu.
                     </td>

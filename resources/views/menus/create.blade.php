@@ -39,36 +39,6 @@
             @enderror
         </div>
 
-        <!-- Kategori -->
-        <div class="mb-5">
-            <label class="block text-sm font-medium text-slate-700 mb-2">
-                Kategori
-            </label>
-
-            <select name="kategori"
-                class="w-full border border-slate-300 rounded-lg px-4 py-2.5 text-sm">
-
-                <option value="">Pilih kategori</option>
-
-                <option value="Makanan" {{ old('kategori') == 'Makanan' ? 'selected' : '' }}>
-                    Makanan
-                </option>
-
-                <option value="Minuman" {{ old('kategori') == 'Minuman' ? 'selected' : '' }}>
-                    Minuman
-                </option>
-
-                <option value="Paket Catering" {{ old('kategori') == 'Paket Catering' ? 'selected' : '' }}>
-                    Paket Catering
-                </option>
-
-            </select>
-
-            @error('kategori')
-            <p class="text-red-500 text-sm mt-1">{{ $message }}</p>
-            @enderror
-        </div>
-
         <!-- Harga -->
         <div class="mb-5">
             <label class="block text-sm font-medium text-slate-700 mb-2">
