@@ -30,10 +30,22 @@ class PesananController extends Controller
             });
         }
 
-        $pesanans = $query->latest()->get();
-        $totalPesanan = Pesanan::count();
+        $pesanans = $query->latest()->paginate(10)->withQueryString();
 
-        return view('pesanan.index', compact('pesanans', 'totalPesanan'));
+        $totalPesanan = Pesanan::count();
+        $totalDiproses = Pesanan::where('status', 'Diproses')->count();
+        $totalDikonfirmasi = Pesanan::where('status', 'Dikonfirmasi')->count();
+        $totalSelesai = Pesanan::where('status', 'Selesai')->count();
+        $totalDibatalkan = Pesanan::where('status', 'Dibatalkan')->count();
+
+        return view('pesanan.index', compact(
+            'pesanans',
+            'totalPesanan',
+            'totalDiproses',
+            'totalDikonfirmasi',
+            'totalSelesai',
+            'totalDibatalkan'
+        ));
     }
 
     public function create()

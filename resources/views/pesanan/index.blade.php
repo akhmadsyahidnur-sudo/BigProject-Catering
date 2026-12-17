@@ -1,135 +1,198 @@
 @extends('layouts.app')
 
+@section('title', 'Data Pesanan')
+
 @section('content')
-<!-- Judul Halaman & Badge Jumlah -->
-<div class="flex items-center gap-3 mb-6">
-    <h1 class="text-2xl font-bold text-slate-800">Data Pesanan</h1>
-    <span class="bg-[#243647] text-white text-xs font-medium px-3 py-1 rounded-full">
-        {{ $totalPesanan }} Pesanan
-    </span>
-</div>
 
-<!-- 2 Kartu Ringkasan Atas -->
-<div class="grid grid-cols-1 md:grid-cols-2 gap-5 mb-6">
-    <div class="bg-white rounded-2xl p-5 shadow-xs flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-[#e4edf4] text-[#243647] flex items-center justify-center font-bold text-lg">
-            P
-        </div>
-        <p class="text-base font-semibold text-slate-800">
-            Total Pesanan: {{ $totalPesanan }}
-        </p>
-    </div>
-    <div class="bg-white rounded-2xl p-5 shadow-xs flex items-center gap-4">
-        <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-700 flex items-center justify-center font-bold text-lg">
-            Rp
-        </div>
-        <p class="text-base font-semibold text-slate-800">
-            Total Nilai Pesanan: Rp {{ number_format($pesanans->sum('total_harga'), 0, ',', '.') }}
-        </p>
-    </div>
-</div>
+<div class="bg-white rounded-xl shadow-sm p-6">
 
-<!-- Panel Utama Tabel -->
-<div class="bg-white rounded-3xl p-6 shadow-xs">
-    <!-- Tombol Tambah di Kanan Atas -->
-    <div class="flex justify-end mb-4">
+    <!-- Judul dan Tombol Tambah -->
+    <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-6">
+
+        <div>
+            <h1 class="text-2xl font-bold text-slate-800">
+                Data Pesanan
+            </h1>
+
+            <p class="text-sm text-slate-500 mt-1">
+                Kelola daftar pesanan acara catering CateringZ.
+            </p>
+        </div>
+
+        <div class="bg-white rounded-2xl px-8 py-5 transition flex items-center justify-between gap-5 overflow-x-auto">
+            <div class="bg-slate-100 rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
+                <p class="text-xs text-slate-500">Total Pesanan</p>
+                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalPesanan }}</p>
+            </div>
+            <div class="bg-white rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
+                <p class="text-xs text-slate-500">Diproses</p>
+                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalDiproses }}</p>
+            </div>
+            <div class="bg-white rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
+                <p class="text-xs text-slate-500">Dikonfirmasi</p>
+                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalDikonfirmasi }}</p>
+            </div>
+            <div class="bg-white rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
+                <p class="text-xs text-slate-500">Selesai</p>
+                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalSelesai }}</p>
+            </div>
+            <div class="bg-white rounded-2xl px-6 py-4 min-w-[165px] shadow-xs text-center shrink-0">
+                <p class="text-xs text-slate-500">Dibatalkan</p>
+                <p class="text-2xl font-bold text-slate-800 mt-1">{{ $totalDibatalkan }}</p>
+            </div>
+        </div>
+
         <a href="{{ route('pesanan.create') }}"
-           class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-medium px-5 py-2.5 rounded-full transition">
+            class="bg-[#243647] hover:bg-slate-700 text-white px-4 py-2.5 rounded-lg text-sm font-medium transition text-center">
             + Tambah Pesanan
         </a>
+
     </div>
 
-    <!-- Baris Pencarian -->
-    <form action="{{ route('pesanan.index') }}" method="GET" class="flex flex-wrap items-center gap-3 mb-6">
-        <input type="text" name="search" value="{{ request('search') }}"
-               placeholder="Cari kode pesanan, pelanggan, acara, menu, atau status..."
-               class="flex-1 min-w-[240px] border border-slate-200 rounded-full px-4 py-2.5 text-sm text-slate-700 focus:outline-none focus:border-blue-500">
+    <!-- Pencarian -->
+    <form action="{{ route('pesanan.index') }}"
+        method="GET"
+        class="flex flex-col sm:flex-row gap-2 mb-5">
+
+        <input type="text"
+            name="search"
+            value="{{ request('search') }}"
+            placeholder="Cari kode pesanan, pelanggan, acara, menu, atau status..."
+            class="border border-slate-300 rounded-lg px-4 py-2.5 text-sm w-full sm:max-w-sm">
+
         <button type="submit"
-                class="bg-[#243647] hover:bg-slate-800 text-white text-sm font-medium px-6 py-2.5 rounded-full transition">
+            class="bg-[#243647] hover:bg-slate-700 text-white px-5 py-2.5 rounded-lg text-sm">
             Cari
         </button>
-        @if(request('search'))
-            <a href="{{ route('pesanan.index') }}"
-               class="text-sm font-medium text-slate-600 hover:text-slate-900 px-3 py-2">
-                Reset
-            </a>
-        @endif
+
+        <a href="{{ route('pesanan.index') }}"
+            class="bg-slate-200 hover:bg-slate-300 text-slate-700 px-5 py-2.5 rounded-lg text-sm text-center">
+            Reset
+        </a>
+
     </form>
 
-    <!-- Tabel Data -->
+    <!-- Tabel Pesanan -->
     <div class="overflow-x-auto">
-        <table class="w-full text-left border-collapse text-sm">
-            <thead>
-                <tr class="bg-slate-100 text-slate-700">
-                    <th class="px-4 py-3 rounded-l-xl font-semibold w-14">No</th>
-                    <th class="px-4 py-3 font-semibold">Kode</th>
-                    <th class="px-4 py-3 font-semibold">Acara & Pelanggan</th>
-                    <th class="px-4 py-3 font-semibold">Menu</th>
-                    <th class="px-4 py-3 font-semibold">Porsi</th>
-                    <th class="px-4 py-3 font-semibold">Total Harga</th>
-                    <th class="px-4 py-3 font-semibold">Status</th>
-                    <th class="px-4 py-3 rounded-r-xl font-semibold text-center w-40">Aksi</th>
+
+        <table class="w-full text-sm text-left">
+
+            <thead class="bg-[#e4edf4] text-slate-700">
+                <tr>
+                    <th class="px-4 py-3">No</th>
+                    <th class="px-4 py-3">Kode</th>
+                    <th class="px-4 py-3">Acara & Pelanggan</th>
+                    <th class="px-4 py-3">Menu</th>
+                    <th class="px-4 py-3">Porsi</th>
+                    <th class="px-4 py-3">Total Harga</th>
+                    <th class="px-4 py-3">Status</th>
+                    <th class="px-4 py-3 text-center">Aksi</th>
                 </tr>
             </thead>
-            <tbody class="divide-y divide-slate-100">
+
+            <tbody class="divide-y divide-slate-200">
+
                 @forelse ($pesanans as $pesanan)
-                    <tr class="hover:bg-slate-50/80 transition">
-                        <td class="px-4 py-3.5 text-slate-600">{{ $loop->iteration }}</td>
-                        <td class="px-4 py-3.5 font-semibold text-slate-800">{{ $pesanan->kode_pesanan }}</td>
-                        <td class="px-4 py-3.5 text-slate-700">
-                            <div class="font-medium text-slate-800">{{ $pesanan->acara->nama_acara ?? '-' }}</div>
-                            <div class="text-xs text-slate-500">
-                                {{ $pesanan->acara->pelanggan->nama_pelanggan ?? '-' }}
-                                @if(!empty($pesanan->acara->tanggal_acara))
-                                    • {{ \Carbon\Carbon::parse($pesanan->acara->tanggal_acara)->format('d/m/Y') }}
-                                @endif
-                            </div>
-                        </td>
-                        <td class="px-4 py-3.5 text-slate-700">{{ $pesanan->menu->nama_menu ?? '-' }}</td>
-                        <td class="px-4 py-3.5 text-slate-600">{{ $pesanan->jumlah_porsi }}</td>
-                        <td class="px-4 py-3.5 font-medium text-slate-800">
-                            Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}
-                        </td>
-                        <td class="px-4 py-3.5">
-                            @php
-                                $badgeClass = match($pesanan->status) {
-                                    'Selesai' => 'bg-emerald-100 text-emerald-700',
-                                    'Dikonfirmasi' => 'bg-sky-100 text-sky-700',
-                                    'Dibatalkan' => 'bg-rose-100 text-rose-700',
-                                    default => 'bg-amber-100 text-amber-700',
-                                };
-                            @endphp
-                            <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $badgeClass }}">
-                                {{ $pesanan->status }}
-                            </span>
-                        </td>
-                        <td class="px-4 py-3.5">
-                            <div class="flex justify-center items-center gap-2">
-                                <a href="{{ route('pesanan.edit', $pesanan->id) }}"
-                                   class="bg-amber-400 hover:bg-amber-500 text-slate-900 text-xs font-semibold px-4 py-1.5 rounded-full transition">
-                                    Edit
-                                </a>
-                                <form action="{{ route('pesanan.destroy', $pesanan->id) }}" method="POST"
-                                      onsubmit="return confirm('Yakin ingin menghapus pesanan ini?')">
-                                    @csrf
-                                    @method('DELETE')
-                                    <button type="submit"
-                                            class="bg-rose-500 hover:bg-rose-600 text-white text-xs font-semibold px-4 py-1.5 rounded-full transition">
-                                        Hapus
-                                    </button>
-                                </form>
-                            </div>
-                        </td>
-                    </tr>
+
+                <tr class="hover:bg-slate-50">
+
+                    <td class="px-4 py-3 text-slate-600">
+                        {{ method_exists($pesanans, 'firstItem') ? $pesanans->firstItem() + $loop->index : $loop->iteration }}
+                    </td>
+
+                    <td class="px-4 py-3 font-semibold text-slate-800">
+                        {{ $pesanan->kode_pesanan }}
+                    </td>
+
+                    <td class="px-4 py-3 text-slate-700">
+                        <div class="font-medium text-slate-800">
+                            {{ $pesanan->acara->nama_acara ?? '-' }}
+                        </div>
+                        <div class="text-xs text-slate-500">
+                            {{ $pesanan->acara->pelanggan->nama_pelanggan ?? '-' }}
+                            @if(!empty($pesanan->acara->tanggal_acara))
+                                • {{ \Carbon\Carbon::parse($pesanan->acara->tanggal_acara)->format('d/m/Y') }}
+                            @endif
+                        </div>
+                    </td>
+
+                    <td class="px-4 py-3 text-slate-700">
+                        {{ $pesanan->menu->nama_menu ?? '-' }}
+                    </td>
+
+                    <td class="px-4 py-3 text-slate-600">
+                        {{ $pesanan->jumlah_porsi }}
+                    </td>
+
+                    <td class="px-4 py-3 font-medium text-slate-800">
+                        Rp {{ number_format($pesanan->total_harga, 0, ',', '.') }}
+                    </td>
+
+                    <td class="px-4 py-3">
+                        @php
+                            $badgeClass = match($pesanan->status) {
+                                'Selesai' => 'bg-emerald-100 text-emerald-700',
+                                'Dikonfirmasi' => 'bg-sky-100 text-sky-700',
+                                'Dibatalkan' => 'bg-rose-100 text-rose-700',
+                                default => 'bg-amber-100 text-amber-700',
+                            };
+                        @endphp
+                        <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $badgeClass }}">
+                            {{ $pesanan->status }}
+                        </span>
+                    </td>
+
+                    <td class="px-4 py-3">
+                        <div class="flex justify-center gap-2">
+
+                            <a href="{{ route('pesanan.edit', $pesanan->id) }}"
+                                class="bg-amber-400 hover:bg-amber-500 text-white px-3 py-1.5 rounded-md text-xs">
+                                Edit
+                            </a>
+
+                            <form action="{{ route('pesanan.destroy', $pesanan->id) }}"
+                                method="POST"
+                                onsubmit="return confirm('Yakin ingin menghapus pesanan ini?')">
+
+                                @csrf
+                                @method('DELETE')
+
+                                <button type="submit"
+                                    class="bg-rose-500 hover:bg-rose-600 text-white px-3 py-1.5 rounded-md text-xs">
+                                    Hapus
+                                </button>
+
+                            </form>
+
+                        </div>
+                    </td>
+
+                </tr>
+
                 @empty
-                    <tr>
-                        <td colspan="8" class="px-4 py-8 text-center text-slate-400">
-                            Belum ada data pesanan.
-                        </td>
-                    </tr>
+
+                <tr>
+                    <td colspan="8"
+                        class="text-center py-8 text-slate-500">
+                        Belum ada data pesanan.
+                    </td>
+                </tr>
+
                 @endforelse
+
             </tbody>
+
         </table>
+
     </div>
+
+    <!-- Pagination (jika $pesanans menggunakan paginate()) -->
+    @if (method_exists($pesanans, 'links'))
+    <div class="mt-5">
+        {{ $pesanans->links() }}
+    </div>
+    @endif
+
 </div>
+
 @endsection
